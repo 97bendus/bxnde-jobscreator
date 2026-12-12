@@ -4,7 +4,7 @@
 
 **Create complete jobs in game — grades, duty, boss menu, stash, garage, shop, crafting and a full job menu.**
 
-![version](https://img.shields.io/badge/version-0.9.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.10.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -19,7 +19,7 @@ Job creator with a fully in-game editor. There is no config file: everything is 
 - The framework's own jobs are listed and can be edited too, and restored to the original at any time
 - Grades with salary and boss flag
 - Points: duty, boss menu, stash (shared or personal), wardrobe (own outfits, job outfits or a uniform per grade), garage, shop, armory (per shift limit), collecting spot, processing, workbench (recipes), buyer, elevator / passage
-- Job menu (F6 by default, `/jobmenu`, radial menu entry, target menu on players and vehicles): cuff, escort, put in / take out of vehicle, search, bill, revive, heal, licenses, repair, clean, lockpick, impound, flatbed, panic button, calls. Actions are enabled per job and limited by grade; players can pick a list or radial style for themselves
+- Job menu (F6 by default, `/jobmenu`, radial menu entry, target menu on players and vehicles): cuff, escort, put in / take out of vehicle, search, bill, revive, heal, licenses, repair, clean, lockpick, impound, flatbed, panic button, calls. Actions are enabled per job and limited by grade; players can pick a list or radial style for themselves. The menu, its forms and the license check are drawn by bxnde-bridge (built-in bxnde UI or ox_lib)
 - Dispatch: call command (`/hivas <job> <message>` by default), panic button, colleagues on the map, alerts shared with other jobs
 - Payroll: framework salaries, or pay based on duty time (optionally from the society account)
 - Licenses issued, revoked and checked by jobs; lockable job doors (double doors too)
@@ -37,7 +37,7 @@ Job creator with a fully in-game editor. There is no config file: everything is 
 ## Requirements
 
 - `oxmysql`
-- `bxnde-bridge` 0.10.0 or newer (framework, inventory, notify, key hints and other integrations)
+- `bxnde-bridge` 0.11.0 or newer (framework, inventory, notify, menus, key hints and other integrations)
 
 ## Installation
 
@@ -69,7 +69,7 @@ Tables of older versions (`bxnde_jobs`, `bxnde_job_stats`, `bxnde_job_events`, `
 - `/jobmenu` or **F6**: job menu of the own job (players can rebind F6 in the FiveM key bindings)
 - `/hivas <job> <message>`: calls a job (for example `/hivas police Shots fired`)
 
-The names and the default key can be changed on the Settings page (Job menu). When a radial menu runs (qs-radialmenu, or ox_lib chosen in `/bridgeconfig`), a "Job menu" entry is added to it; when ox_target or qb-target runs, the actions also appear when aiming at players and vehicles.
+The names and the default key can be changed on the Settings page (Job menu). When a radial menu runs (qs-radialmenu, the built-in bxnde radial or ox_lib, chosen in `/bridgeconfig`), a "Job menu" entry is added to it; when ox_target or qb-target runs, the actions also appear when aiming at players and vehicles.
 
 ## Permissions
 
