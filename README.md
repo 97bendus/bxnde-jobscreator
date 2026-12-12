@@ -4,7 +4,7 @@
 
 **Create complete jobs in game — grades, duty, boss menu, stash, garage, shop, crafting and a full job menu.**
 
-![version](https://img.shields.io/badge/version-0.10.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.11.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -19,6 +19,7 @@ Job creator with a fully in-game editor. There is no config file: everything is 
 - The framework's own jobs are listed and can be edited too, and restored to the original at any time
 - Grades with salary and boss flag
 - Points: duty, boss menu, stash (shared or personal), wardrobe (own outfits, job outfits or a uniform per grade), garage, shop, armory (per shift limit), collecting spot, processing, workbench (recipes), buyer, elevator / passage
+- Every point can show a ped (with an optional animation) or an object instead of a marker, and can be placed in 3D in the editor: a see-through preview follows the camera, the mouse wheel turns it, Shift + wheel lifts it, E places it
 - Job menu (F6 by default, `/jobmenu`, radial menu entry, target menu on players and vehicles): cuff, escort, put in / take out of vehicle, search, bill, revive, heal, licenses, repair, clean, lockpick, impound, flatbed, panic button, calls. Actions are enabled per job and limited by grade; players can pick a list or radial style for themselves. The menu, its forms and the license check are drawn by bxnde-bridge (built-in bxnde UI or ox_lib)
 - Dispatch: call command (`/hivas <job> <message>` by default), panic button, colleagues on the map, alerts shared with other jobs
 - Payroll: framework salaries, or pay based on duty time (optionally from the society account)
