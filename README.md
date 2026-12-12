@@ -4,7 +4,7 @@
 
 **Create complete jobs in game — grades, duty, boss menu, stash, garage, shop, crafting and a full job menu.**
 
-![version](https://img.shields.io/badge/version-0.11.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.11.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -38,7 +38,7 @@ Job creator with a fully in-game editor. There is no config file: everything is 
 ## Requirements
 
 - `oxmysql`
-- `bxnde-bridge` 0.11.0 or newer (framework, inventory, notify, menus, key hints and other integrations)
+- `bxnde-bridge` 0.12.0 or newer (framework, inventory, notify, menus, key hints and other integrations)
 
 ## Installation
 
