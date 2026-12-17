@@ -4,7 +4,7 @@
 
 **Create complete jobs in game — grades, duty, boss menu, stash, garage, shop, crafting and a full job menu.**
 
-![version](https://img.shields.io/badge/version-0.12.3-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.12.7-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -36,32 +36,47 @@ Job creator with a fully in-game editor. There is no config file: everything is 
 - 15 languages: Hungarian, English, Spanish, German, French, Italian, Portuguese, Polish, Dutch, Turkish, Romanian, Czech, Russian, Swedish, Arabic (missing keys fall back to English)
 
 ## Requirements
-
-- `oxmysql`
-- `bxnde-bridge` 0.12.0 or newer (framework, inventory, notify, menus, key hints and other integrations)
+- [oxmysql](https://github.com/overextended/oxmysql)
+- bxnde-bridge 0.19.0 or newer
+- A framework: QBCore, Qbox, ESX or qs-core
+- Optional: bxnde-interface (the bxnde look for notifications, menus, key hints...)
 
 ## Installation
 
-```
-ensure oxmysql
-ensure your-framework
-ensure bxnde-bridge
-ensure bxnde-jobscreator
-```
+1. **Download** `bxnde-jobscreator` from the [Cfx.re portal](https://portal.cfx.re/assets/granted-assets) (Granted assets) and unzip it.
+2. **Put the folder** in your resources, for example `resources/[bxnde]/bxnde-jobscreator`. Keep the folder name `bxnde-jobscreator`: exports and events use it.
+3. **Install bxnde-bridge** 0.19.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
+4. **server.cfg**: start it after oxmysql, your framework, your inventory and bxnde-bridge:
+   ```cfg
+   ensure oxmysql
+   ensure qb-core              # your framework: qb-core / qbx_core / es_extended / qs-core
+   ensure ox_inventory         # your inventory (any supported one)
+   ensure bxnde-bridge
+   ensure bxnde-interface      # optional: the bxnde UI
+   ensure bxnde-jobscreator
+   ```
+5. **Permissions**: the settings panel opens for players with the `command` ACE (usually admins); the `bxnde-jobscreator.admin` ACE always has full access:
+   ```cfg
+   add_ace group.admin command allow
+   add_principal identifier.fivem:1234567 group.admin   # you
+   ```
+   Who can do what is then set in game. Locked out? Server console: `bxnde-jobscreator:resetperms`.
+6. **Start the server.** No SQL import: the `bxnde_jobscreator_*` tables are created automatically. The console shows `[bxnde-jobscreator] started (v0.12.7)`.
 
-No SQL import is needed. The tables are created automatically:
+   | Table | Content |
+   |---|---|
+   | `bxnde_jobscreator_settings` | Settings of the resource |
+   | `bxnde_jobscreator_jobs` | Jobs made or edited in the editor |
+   | `bxnde_jobscreator_stats` | Periodic snapshots (employees, online, on duty, balance) |
+   | `bxnde_jobscreator_events` | Job log (hire, fire, duty, purchases...) |
+   | `bxnde_jobscreator_boss` | Data the bosses manage (Discord webhook) |
+   | `bxnde_jobscreator_licenses` | Licenses issued by jobs |
+   | `bxnde_jobscreator_shifts` | Duty shifts (worked time, duty based pay) |
+7. **Set it up in game**:
+   - `/jobscreator`: make a job (grades, duty, boss menu, stash, garage, shop, crafting...).
+   - `/jobscreatorconfig`: settings. Players: `/jobmenu` or **F6**.
 
-| Table | Content |
-|---|---|
-| `bxnde_jobscreator_settings` | Settings of the resource |
-| `bxnde_jobscreator_jobs` | Jobs made or edited in the editor |
-| `bxnde_jobscreator_stats` | Periodic snapshots (employees, online, on duty, balance) |
-| `bxnde_jobscreator_events` | Job log (hire, fire, duty, purchases...) |
-| `bxnde_jobscreator_boss` | Data the bosses manage (Discord webhook) |
-| `bxnde_jobscreator_licenses` | Licenses issued by jobs |
-| `bxnde_jobscreator_shifts` | Duty shifts (worked time, duty based pay) |
-
-Tables of older versions (`bxnde_jobs`, `bxnde_job_stats`, `bxnde_job_events`, `bxnde_job_boss` and the row in `bxnde_settings`) are renamed on the first start, the data is kept.
+**Updating**: download the new version, replace the `bxnde-jobscreator` folder and restart it. Settings and data stay in the database (older data is converted on the first start). The server console tells you when an update is out.
 
 ## Commands
 
@@ -200,6 +215,10 @@ AddEventHandler('bxnde-jobscreator:client:refresh', function() end)  -- jobs or 
 AddEventHandler('bxnde-jobscreator:client:alertReceived', function(alert) end)
 AddEventHandler('bxnde-jobscreator:client:cuffed', function(cuffed) end)
 ```
+
+## Update check
+
+A few seconds after start the resource asks the bxnde store for its newest version and prints the answer in the server console (up to date, or the versions and changes you are missing with the download link). Only the resource name and the running version are sent. Turn it off for every bxnde resource with `set bxnde_versioncheck 0`.
 
 ---
 
