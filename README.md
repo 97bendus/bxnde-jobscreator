@@ -4,7 +4,7 @@
 
 **Create complete jobs in game — grades, duty, boss menu, stash, garage, shop, crafting and a full job menu.**
 
-![version](https://img.shields.io/badge/version-0.12.7-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.13.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -89,12 +89,35 @@ The names and the default key can be changed on the Settings page (Job menu). Wh
 
 ## Permissions
 
-By default anyone with the `command` ACE can open the editor; this can be changed on the Settings page. The `bxnde-jobscreator.admin` ACE always has access. If you locked yourself out, run this in the server console: `bxnde-jobscreator:resetperms`
+Every action has its own rule on the **Permissions** page of the panel: ACE permissions, framework groups and jobs (`police` = every grade, `police:2` = grade 2 and up). A player matching any part of a rule may do the action. By default every rule allows the `command` ACE (older single rules are copied to every action on the first start).
+
+| Action | What it allows |
+|---|---|
+| `config` | Open and save the settings window. |
+| `jobs` | Create and save jobs in the editor. |
+| `delete` | Delete jobs for good. |
+| `stats` | View the statistics of the jobs. |
+
+The `bxnde-jobscreator.admin` ACE and the server console may always do everything. `bxnde-jobscreator:resetperms` (server console) restores the defaults.
+
+```
+add_ace group.admin bxnde-jobscreator.admin allow
+```
+
+## Security
+
+Every request from a client is checked by the server before it runs (settings on the **Security** page):
+
+- session token per player on every callback and server event
+- rate limit per player and smallest gap per request type (spam)
+- payload checks: types, size, nesting, numbers
+- unknown requests, wrong tokens and actions without any permission are violations
+- violations are logged to the console, fire `bxnde-jobscreator:server:violation` (src, kind, detail, count) and the `OnSecurityViolation` hook, and kick the player after a number of them (default 5 in 10 minutes)
 
 ## Customisation
 
 Open files (not escrowed):
-- `client/custom.lua`, `server/custom.lua`: hooks (duty, hiring, shop, vehicle spawn, custom wardrobe, plate)
+- `client/custom.lua`, `server/custom.lua`: hooks (duty, hiring, shop, vehicle spawn, custom wardrobe, plate, `OnSecurityViolation`)
 - `locales/*.json`: texts
 
 ## Server exports
