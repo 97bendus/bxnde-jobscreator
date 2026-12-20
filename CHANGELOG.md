@@ -6,6 +6,10 @@
 - Pages can no longer stay empty when you switch between them very fast.
 - Small windows without a logo do not show the same icon twice in the header.
 
+### Files
+- `CHANGELOG.md`, `fxmanifest.lua`
+- `web/*`
+
 ## [0.13.1] - 2026-12-18
 
 ### Changed
@@ -15,11 +19,35 @@
 - The job menu could be opened while dead or downed; dying now closes the job windows.
 - The Integrations page of the settings shows the alert, context, dispatch, input, skill check and weather modules translated in every language.
 
+### Files
+- `CHANGELOG.md`
+- `client/modules/menu.lua`
+- `fxmanifest.lua`
+- `locales/*.json`
+- `README.md`
+
 ## [0.13.0] - 2026-12-18
 
 ### Added
 - Server side security with its own settings page (Security): session token on every request, rate limit and spam protection, payload checks, unknown trigger detection, permission checks on every admin request. Violations are logged, fire `bxnde-jobscreator:server:violation` and the `OnSecurityViolation` hook, and kick after a number of them.
 - Permissions per action: every action (`config`, `jobs`, `delete`, `stats`) has its own rule with ACE permissions, framework groups and jobs (`police` or `police:2`). The old single rule is copied to every action on the first start.
+
+### Files
+- `CHANGELOG.md`
+- `README.md`
+- `client/modules/nui.lua`
+- `client/modules/state.lua`
+- `fxmanifest.lua`
+- `locales/*.json`
+- `server/custom.lua`
+- `server/main.lua`
+- `server/modules/admin.lua`
+- `server/modules/settings.lua`
+- `server/permissions.lua`
+- `server/security.lua`
+- `shared/defaults.lua`
+- `shared/utils.lua`
+- `web/*`
 
 ## [0.12.7] - 2026-12-18
 
@@ -30,20 +58,45 @@
 - The look (layout and accent colour) is now the same in every bxnde script. Saving it in the settings of any bxnde script changes it everywhere, so all windows open with the look you picked.
 - Your personal theme stays when you switch between a panel and its settings.
 
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `client/modules/nui.lua`
+- `server/modules/admin.lua`
+- `server/modules/settings.lua`
+- `web/*`
+- `server/modules/actions.lua`
+
 ## [0.12.6] - 2026-12-17
 
 ### Fixed
 - Closing the settings opened from the job editor could leave the editor on the screen without a working mouse cursor (when the personal theme used another layout than the server).
+
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `web/*`
 
 ## [0.12.5] - 2026-12-16
 
 ### Added
 - Update check: a few seconds after start the server console shows if a newer version is out, with the changes you are missing and the download link. Only the resource name and the running version are sent. `set bxnde_versioncheck 0` turns it off.
 
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `README.md`
+- `server/modules/version.lua` (new)
+
 ## [0.12.4] - 2026-12-16
 
 ### Changed
 - Hungarian texts: the last English text is translated.
+
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `locales/*`
 
 ## [0.12.3] - 2026-12-16
 
@@ -53,16 +106,32 @@
 ### Fixed
 - Turning the radial entry off in the panel now also removes it from the radial menu.
 
+### Files
+- `CHANGELOG.md`
+- `client/modules/menu.lua`
+- `fxmanifest.lua`
+- `shared/defaults.lua`
+
 ## [0.12.2] - 2026-12-14
 
 ### Fixed
 - Opening another page in a panel now always starts at the top of the page, so you do not have to scroll back up.
 - Long side menus fade out at the bottom when more items are below. The fade goes away when everything fits.
 
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `web/*`
+
 ## [0.12.1] - 2026-12-14
 
 ### Fixed
 - The settings panel tutorial no longer opens when it is turned off in bxnde-bridge.
+
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `web/*`
 
 ## [0.12.0] - 2026-12-14
 
@@ -70,21 +139,54 @@
 - Step-by-step tutorial in the settings panel: pages, changing a setting, saving and appearance. Task steps only move on when you really did them. Restart it any time with the cap button in the toolbar.
 - The tutorial follows the bxnde-bridge setting (every open, only until finished once, or never). Needs bxnde-bridge 0.15.0 for the setting; without it the tutorial shows on every open.
 
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `locales/ar.json`
+- `locales/cs.json`
+- `locales/de.json`
+- `locales/en.json`
+- `locales/es.json`
+- `locales/fr.json`
+- `locales/hu.json`
+- `locales/it.json`
+- `locales/nl.json`
+- `locales/pl.json`
+- `locales/pt.json`
+- `locales/ro.json`
+- `locales/ru.json`
+- `locales/sv.json`
+- `locales/tr.json`
+- `web/*`
+
 ## [0.11.4] - 2026-12-12
 
 ### Fixed
 - A placed NPC ended up about 1 m higher than where you put it. The preview while placing now stands exactly where the NPC will be.
 - Aiming at an NPC or object that is already placed (for example the old one of the point you are moving) put the new position on top of it. The aim now goes through placed NPCs and objects.
 
+### Files
+- `client/modules/displays.lua`
+- `client/modules/placement.lua`
+- `fxmanifest.lua`
+
 ## [0.11.3] - 2026-12-12
 
 ### Fixed
 - The loading spinner is now always in the middle of the content area, on every page and every layout.
 
+### Files
+- `fxmanifest.lua`
+- `web/*`
+
 ## [0.11.2] - 2026-12-12
 
 ### Changed
 - bxnde colour picker in place of the browser's native one: saturation / brightness area, hue slider, old / new preview, HEX and RGB inputs, palette and last used colours; Escape closes only the picker. Used by the custom accent colour and the Discord webhook colour.
+
+### Files
+- `fxmanifest.lua`
+- `web/*`
 
 ## [0.11.1] - 2026-12-12
 
@@ -96,6 +198,13 @@ Requires bxnde-bridge >= 0.12.0.
 ### Fixed
 - Pressing E in the 3D placement often did nothing (the key was checked after waiting for the aim test), so the mode stayed open and E reached other resources. The aim test is now instant and E belongs to the placement while it runs; the same fix for door selection.
 
+### Files
+- `client/modules/nui.lua`
+- `client/modules/placement.lua`
+- `client/modules/points.lua`
+- `fxmanifest.lua`
+- `web/*`
+
 ## [0.11.0] - 2026-12-12
 
 Requires bxnde-bridge >= 0.11.2.
@@ -105,12 +214,42 @@ Requires bxnde-bridge >= 0.11.2.
 - 3D placement of points: the editor hides, a see-through preview of the ped / object (or a marker for a plain point) follows the camera; mouse wheel or arrows turn it, Shift + wheel lifts it, E places it, Backspace cancels, with bxnde key hints.
 - Peds and objects are local entities, spawned within 80 m and visible to every player; points with a ped or object draw no ground marker.
 
+### Files
+- `README.md`
+- `client/modules/displays.lua` (new)
+- `client/modules/nui.lua`
+- `client/modules/placement.lua`
+- `client/modules/points.lua`
+- `fxmanifest.lua`
+- `locales/ar.json`
+- `locales/cs.json`
+- `locales/de.json`
+- `locales/en.json`
+- `locales/es.json`
+- `locales/fr.json`
+- `locales/hu.json`
+- `locales/it.json`
+- `locales/nl.json`
+- `locales/pl.json`
+- `locales/pt.json`
+- `locales/ro.json`
+- `locales/ru.json`
+- `locales/sv.json`
+- `locales/tr.json`
+- `server/modules/jobs.lua`
+- `types/jobscreator.lua`
+- `web/*`
+
 ## [0.10.1] - 2026-12-12
 
 Requires bxnde-bridge >= 0.11.1.
 
 ### Fixed
 - Selecting a job menu entry could freeze the game with the cursor in the middle of the screen: menu actions now run in their own thread.
+
+### Files
+- `client/modules/menu.lua`
+- `fxmanifest.lua`
 
 ## [0.10.0] - 2026-12-12
 
@@ -125,6 +264,28 @@ Requires bxnde-bridge >= 0.11.0.
 ### Removed
 - The own job menu and license windows of the resource (replaced by the bridge menus).
 
+### Files
+- `README.md`
+- `client/modules/dispatch.lua`
+- `client/modules/menu.lua`
+- `fxmanifest.lua`
+- `locales/ar.json`
+- `locales/cs.json`
+- `locales/de.json`
+- `locales/en.json`
+- `locales/es.json`
+- `locales/fr.json`
+- `locales/hu.json`
+- `locales/it.json`
+- `locales/nl.json`
+- `locales/pl.json`
+- `locales/pt.json`
+- `locales/ro.json`
+- `locales/ru.json`
+- `locales/sv.json`
+- `locales/tr.json`
+- `web/*`
+
 ## [0.9.1] - 2026-12-12
 
 Requires bxnde-bridge >= 0.10.0.
@@ -136,6 +297,29 @@ Requires bxnde-bridge >= 0.10.0.
 - The editor could freeze or stop reacting to clicks, most often after opening the settings: windows no longer catch clicks or the Escape key while they close, server requests always get an answer, and the statistics page shows a retry button instead of loading forever.
 - The window keeps the mouse when another resource takes the NUI focus while it is open.
 - The nearby players list of the boss menu no longer breaks on an empty answer.
+
+### Files
+- `README.md`
+- `client/modules/nui.lua`
+- `client/modules/placement.lua`
+- `client/modules/work.lua`
+- `fxmanifest.lua`
+- `locales/ar.json`
+- `locales/cs.json`
+- `locales/de.json`
+- `locales/en.json`
+- `locales/es.json`
+- `locales/fr.json`
+- `locales/hu.json`
+- `locales/it.json`
+- `locales/nl.json`
+- `locales/pl.json`
+- `locales/pt.json`
+- `locales/ro.json`
+- `locales/ru.json`
+- `locales/sv.json`
+- `locales/tr.json`
+- `web/*`
 
 ## [0.9.0] - 2026-12-12
 
@@ -165,6 +349,48 @@ Requires bxnde-bridge >= 0.10.0.
 - The label of a select with a description overlapped its value.
 - A missing key of a language falls back to the English text instead of showing the raw key.
 
+### Files
+- `client/modules/actions.lua`
+- `client/modules/api.lua`
+- `client/modules/dispatch.lua` (new)
+- `client/modules/doors.lua` (new)
+- `client/modules/menu.lua` (new)
+- `client/modules/nui.lua`
+- `client/modules/points.lua`
+- `client/modules/restraint.lua` (new)
+- `client/modules/work.lua` (new)
+- `fxmanifest.lua`
+- `locales/ar.json` (new)
+- `locales/cs.json` (new)
+- `locales/de.json` (new)
+- `locales/en.json`
+- `locales/es.json` (new)
+- `locales/fr.json` (new)
+- `locales/hu.json`
+- `locales/it.json` (new)
+- `locales/nl.json` (new)
+- `locales/pl.json` (new)
+- `locales/pt.json` (new)
+- `locales/ro.json` (new)
+- `locales/ru.json` (new)
+- `locales/sv.json` (new)
+- `locales/tr.json` (new)
+- `README.md`
+- `server/modules/actions.lua`
+- `server/modules/admin.lua`
+- `server/modules/api.lua`
+- `server/modules/boss.lua`
+- `server/modules/database.lua`
+- `server/modules/doors.lua` (new)
+- `server/modules/jobs.lua`
+- `server/modules/licenses.lua` (new)
+- `server/modules/menu.lua` (new)
+- `server/modules/payroll.lua` (new)
+- `server/modules/settings.lua`
+- `shared/defaults.lua`
+- `shared/utils.lua`
+- `web/*`
+
 ## [0.8.1] - 2026-12-12
 
 ### Changed
@@ -173,6 +399,12 @@ Requires bxnde-bridge >= 0.10.0.
 - Glossy buttons look the same at every size; disabled buttons are plain grey instead of a faded glow; danger buttons use a calmer red.
 - Integrations page: modules are listed with a label and a short description instead of the raw key (framework, notify, ...).
 - Boss menu log and hiring pages and the job statistics wait for their first data behind the page loader.
+
+### Files
+- `fxmanifest.lua`
+- `locales/en.json`
+- `locales/hu.json`
+- `web/*`
 
 ## [0.8.0] - 2026-12-12
 
@@ -186,6 +418,22 @@ Requires bxnde-bridge >= 0.10.0.
 ### Changed
 - Tables follow the `bxnde_jobscreator_<purpose>` naming: `bxnde_jobscreator_settings`, `_jobs`, `_stats`, `_events`, `_boss`. Tables of older versions are renamed on start, the data is kept.
 - `shared/defaults.lua` is escrowed.
+
+### Files
+- `README.md`
+- `client/main.lua`
+- `client/modules/api.lua` (new)
+- `client/modules/nui.lua`
+- `client/modules/state.lua`
+- `fxmanifest.lua`
+- `server/main.lua`
+- `server/modules/api.lua` (new)
+- `server/modules/database.lua`
+- `server/modules/jobs.lua`
+- `server/modules/migrate.lua` (new)
+- `server/modules/stats.lua`
+- `server/modules/webhooks.lua`
+- `web/*`
 
 ## [0.7.0] - 2026-12-12
 
@@ -208,10 +456,25 @@ Requires bxnde-bridge >= 0.10.0.
 ### Fixed (job creator)
 - Charts no longer leave empty space under them in their cards.
 
+### Files
+- `client/modules/nui.lua`
+- `fxmanifest.lua`
+- `locales/en.json`
+- `locales/hu.json`
+- `server/modules/boss.lua`
+- `server/modules/settings.lua`
+- `server/modules/webhooks.lua`
+- `shared/defaults.lua`
+- `web/*`
+
 ## [0.6.1] - 2026-12-12
 
 ### Changed
 - Cards, rows, toggles and add tiles keep their natural height again instead of stretching to the bottom of the window; the window background shows below them. Only charts fill the free space.
+
+### Files
+- `fxmanifest.lua`
+- `web/*`
 
 ## [0.6.0] - 2026-12-12
 
@@ -236,6 +499,20 @@ Requires bxnde-bridge >= 0.10.0.
 - Every layout (dock, full screen, icon rail, floating, cyberpunk) is built from the same parts as the classic one, without empty side columns. Switching the layout no longer freezes the opening animation.
 - New `AddTile`, `SettingsColumns` and `.bx-card` building blocks.
 - Editor lists (ranks, points, blips, job list) fill the window with an add tile.
+
+### Files
+- `client/modules/nui.lua`
+- `client/modules/placement.lua` (new)
+- `fxmanifest.lua`
+- `locales/en.json`
+- `locales/hu.json`
+- `server/modules/boss.lua`
+- `server/modules/database.lua`
+- `server/modules/settings.lua`
+- `server/modules/stats.lua`
+- `server/modules/webhooks.lua` (new)
+- `shared/defaults.lua`
+- `web/*`
 
 ## [0.5.1] - 2026-12-12
 
