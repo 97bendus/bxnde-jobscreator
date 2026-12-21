@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.13.3] - 2026-12-21
+
+### Changed
+- The GTA markers at the job points are removed (the points keep their 3D prompts). The marker settings are gone from the panel.
+- Smoother click animation: it always plays to the end, also when the window or the page changes, and pressed buttons come back softly.
+
+### Files
+- `CHANGELOG.md`, `fxmanifest.lua`
+- `client/modules/points.lua`
+- `web/*`
+
 ## [0.13.2] - 2026-12-20
 
 ### Fixed
